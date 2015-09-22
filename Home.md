@@ -74,16 +74,26 @@ placed at predefined places; they are therefore predictable. The aim of this new
 
 ###GamePlay
 [[images/clarice.png]] [[images/jersey.png]]
+
 There are two types of cow that will appear at random location on the road, say hi to Clarice(white) and Jersey Clarice(brown). They are very naughty and all they do is cross the road at random times to block the van and prevent the driver from doing their job. 
 
 [[images/clarice_crash.png]] [[images/jersey_crash.png]]
+
 So what can you do when they are in your way? Scare them away! The van can now either sound the horn or puff up (enlarge itself for a short amount of time) to frighten the cows. However, each cow only has one weakness, so users will have to experiment which action to use for different cows.
 
 ####Blocks
 [[images/event_blocks.png]]  [[images/event_example.png]]
+
 New blocks are added in this episode to enable event handlers which takes care of unpredicable events such as cow crossing the road. The drop down menu on the block allow user to choose which event to react to, user can then drag an event action block into the slot to specify what the van should do if said event occurs. The event block can be placed anywhere on the workspace like a prodecure block, this is because the program written by the user do not need to actively check for those conditions to be true, this will be done implicitly, therefore it does not matter where the block is. The block shown in the image above show that the van should sound the horn when it sees a white cow ahead. 
 
 ####Animation
+#####Sound horn
+When van sounds the horn, there's no visual animation for it. But if you turn on your speaker or put on your headphone, you will be able to hear it as the van moves. 
+
+#####Puff up
+[[images/puff_up.gif]]
+
+For puffing up, it takes two or more road segments to complete the animation. The van remains puff up if there's another event which triggers the same action.
 
 ###Implementation
 
