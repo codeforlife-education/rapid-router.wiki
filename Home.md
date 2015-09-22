@@ -67,7 +67,7 @@ Each turning animation is equivalent to a rotation of the character svg about a 
 
 ###Glossary
 
-##MOOooooooo
+##MOOooooooo (Cow-Driven Programming)
 ###Introduction
 In earlier levels, children have to take into account red traffic lights that block the van, they can either use conditionals or loops to avoid running a red light. However, traffic lights have deterministic behaviour and are
 placed at predefined places; they are therefore predictable. The aim of this new episode is to introduce the advanced programming concept of handling unexpected events into the game. Rapid Router is extended with support for fully non-deterministic obstacles in the form of cows that can randomly cross the road. Furthermore, we integrate an advanced event handling mechanism into the Blockly language. These extensions allow us to build new levels that teach children how unexpected events can be handled in a modular fashion, which is transferable to real programming concepts such as exception, interrupt, and event handling.
@@ -86,6 +86,8 @@ So what can you do when they are in your way? Scare them away! The van can now e
 
 New blocks are added in this episode to enable event handlers which takes care of unpredicable events such as cow crossing the road. The drop down menu on the block allow user to choose which event to react to, user can then drag an event action block into the slot to specify what the van should do if said event occurs. The event block can be placed anywhere on the workspace like a prodecure block, this is because the program written by the user do not need to actively check for those conditions to be true, this will be done implicitly, therefore it does not matter where the block is. The block shown in the image above show that the van should sound the horn when it sees a white cow ahead. 
 
+Event action blocks are purple and they are different from the blue action blocks. These blocks are not allowed to connect to any blocks other than the event blocks, where as normal action blocks are not allowed to connect to event block. First reason is to prevent users hard coding where to perform such actions and scare away the cows. Secondly, we would like to simulate concurrent execution between main program and event handler, so if we allow event handler to modify the van's movement then we will have a conflict as to which action to execute. 
+
 ####Animation
 #####Sound horn
 When van sounds the horn, there's no visual animation for it. But if you turn on your speaker or put on your headphone, you will be able to hear it as the van moves. 
@@ -95,8 +97,24 @@ When van sounds the horn, there's no visual animation for it. But if you turn on
 
 For puffing up, it takes two or more road segments to complete the animation. The van remains puff up if there's another event which triggers the same action.
 
+####LevelEditor
+In order to prevent users coding static solution and pass the cow levels, cows have to appear at random locations and on each path to the destination, there should be at least one cow. To specify all these, the level editor is now equipped with "cows" options under tab Scenary. 
+
+In the editor, user will be able to specify a group of nodes which the cow could appear on, this is called the cow group. The type and number of cow appearing on each group can be specified in advanced mode.
+
+*image to be inserted here*
+
+Basic mode:
+Users can drag and drop cow on the road, it will automatically snap to the closest road segment. This marks that node as a potential node that the cow will appear on. In the basic mode,  a cow will appear on a random potential node. 
+*image to be inserted here*
+
+Advanced mode:
+
 ###Implementation
 
-###LevelEditor
+
 
 ###Future work
+
+###Credits
+This feature was originally implemented by Imperial College students Christian Priebe, Eric Seckler, Emanuele Vespa, Adrien Rapeaux. 
