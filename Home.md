@@ -25,7 +25,7 @@ Our game is animated using [RaphaelJS](http://raphaeljs.com/), a javascript libr
 Road letter is a set of letter combination that represents the orientation of the road segment placed. Straight road segments are either placed horizontally(H) or vertically(V). Orientation of turns are determined relative to the centre point of the turn. L-shape turn is represented by UR as there are connections to the top and right node from the centre node. T-shape junction is considered to be down as the middle branch points downwards. The mapping of letters to orientation is shown in the table below.
 
 |Road letters | Picture|
-|-------------|--------|
+|-------------|:--------:|
 |H|[[images/H.png]]|
 |V|[[images/V.png]]|
 |UL|[[images/UL.png]]|
