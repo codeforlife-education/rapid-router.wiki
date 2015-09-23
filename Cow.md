@@ -55,10 +55,44 @@ In advanced mode, users can add more cow groups and configure the properties of 
 As shown in the example, there will be at least 1 and at most 2 brown cow(s) appearing on the orange potential nodes.
 
 ###Implementation
+####Blockly
+[[images/event_blocks.png]]
 
+In this new episode, 3 new blocks were defined in BlocklyCustomBlocks.js. There is a type check at the connections so as to make sure that only event actions will be connected to the event handler and vice versa. The type of the connections are set to "EventAction".
+
+The image field in the On-Do block is set to editable, which means that the image url is saved to xml when the blocks are converted so we do not have to update the image to match the drop down value every time the blocks are loaded from storage.
+
+####Checking for events
+
+    // check if any event condition is true
+	for (var i=0; i<this.program.events.length; i++) {
+		var event = this.program.events[i];
+		model.shouldObserve = false;
+		if (event.condition(model)) {
+			event.execute(this, model);
+		}
+		model.shouldObserve = true;
+	}
+
+The checking for event is done before each command from the stack is executed. When the event condition is true, the event-handler routine is pushed to the stack and becomes the next command to be executed. If more than one event occur, both routines will be pushed to stack and executed within the same timestamp. 
+
+####When does the cow appear?
+`setCowsActive()` is called before van's movement. It iterates through nodes that are connected to `nextNode` and are 2 nodes ahead to look for cows that are in READY state. `setActive()` is called on these cows which sets the state of cows to ACTIVE and queue entrance animation.
+
+####When does the cow disappear?
+The checking is done when `incrementCowTime()` is called at the beginning of each timestamp. If any active cow is found, it will then be checked by `scaredAwayByHorn()` and `scaredAwayByPuffUp()` to determine whether the exit animation should be queued.  
+
+####Animation
+#####Sound horn
+When `soundHornCommand` is executed, [howler.js](http://goldfirestudios.com/blog/104/howler.js-Modern-Web-Audio-Javascript-Library) is used to play the sound. This does not affect the animation in any way and the sound is played parallely to the other animations in the same timestamp.
+
+#####Puff up
+
+####How are the cow groups represented in JSON?
 
 
 ###Future work
+Equivalent levels in Python
 
 ###Credits
 This feature was originally implemented by Imperial College students Christian Priebe, Eric Seckler, Emanuele Vespa, Adrien Rapeaux. 
