@@ -33,20 +33,26 @@ When van sounds the horn, there's no visual animation for it. But if you turn on
 #####Puff up
 [[images/puff_up.gif]]
 
-For puffing up, it takes two or more road segments to complete the animation. The van remains puff up if there's another event which triggers the same action.
+For puffing up, it takes two or more road segments to complete the animation. The van remains puff up if there's another event which triggers the same action. Beware that puffing up uses more fuel than normal driving, so the van may use up all the fuel before reaching the destination if it keeps puffing up.
 
 ####LevelEditor
 In order to prevent users coding static solution and pass the cow levels, cows have to appear at random locations and on each path to the destination, there should be at least one cow. To specify all these, the level editor is now equipped with "cows" options under tab Scenary. 
 
-In the editor, user will be able to specify a group of nodes which the cow could appear on, this is called the cow group. The type and number of cow appearing on each group can be specified in advanced mode.
+In the editor, user will be able to specify a group of nodes which the cow could appear on, this is called a cow group. The type and number of cow appearing in each group can be specified in advanced mode.
 
-*image to be inserted here*
+[[images/basic_mode.png]] [[images/basic_mode_example.png]]
 
 Basic mode:
-Users can drag and drop cow on the road, it will automatically snap to the closest road segment. This marks that node as a potential node that the cow will appear on. In the basic mode,  a cow will appear on a random potential node. 
-*image to be inserted here*
+All the cows added in basic mode belongs to the same cow group, and the minimum and maximum number of cows that can appear in this cow group is 1, i.e. a single cow will appear on any of the potential nodes in each run of the program. Users can drag and drop cow onto the road, it will automatically snap to the closest road segment. This marks that node as a potential node that the cow will appear on.
+
+[[images/advanced_mode.png]] 
 
 Advanced mode:
+In advanced mode, users can add more cow groups and configure the properties of each group.  Dragging a cow onto the map marks the node as a potential node, the background colour of each marked node will indicate which cow group it belongs to. User can specify a different set of potential nodes for each group using the drop down menu to switch between groups. Users can also specify which type of cow to appear. Min and max can be configured to restrict at least and at most how many cows should appear within the set of potential nodes. 
+
+[[images/advanced_mode_example_option.png]] [[images/advanced_mode_example.png]] 
+
+As shown in the example, there will be at least 1 and at most 2 brown cow(s) appearing on the orange potential nodes.
 
 ###Implementation
 
