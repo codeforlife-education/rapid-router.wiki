@@ -6,7 +6,7 @@ Things you need to know about the app.
 Rapid Router is an educational game aimed at children aged between five and twelve years with the goal of teaching the basic programming mechanisms. It presents children with the challenge to guide a van on a virtual street map to its destination, while having to avoid driving off the street or crossing red lights. The
 van receives its instructions through a program written in the visual programming language Blockly or Python. Blockly consists of blocks representing program statements and control structures, such as if-statements or loops, which can be composed into a program via drag and drop.
 
-##How do the Blockly/Python programs control the character animations?
+##How do the Blockly / Python programs control the character animations?
 In short, when the Play button is clicked, code written by user is compiled into Commands which are placed in the stack of a Program. The Program is then run and each of the Commands is executed, modifying state in Model and populating animationQueue at the same time. The animations are performed one subarray at a time, any Pauses will stop the animation before the next subarray.
 
 More in-depth explanation with reference to code:
