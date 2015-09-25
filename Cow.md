@@ -87,7 +87,7 @@ The checking is done when `incrementCowTime()` is called at the beginning of eac
 When `soundHornCommand` is executed, [howler.js](http://goldfirestudios.com/blog/104/howler.js-Modern-Web-Audio-Javascript-Library) is used to play the sound. This does not affect the animation in any way and the sound is played parallely to the other animations in the same timestamp.
 
 #####Puff up
-When puffUpCommand is execued, it checks for whether the van was already puffed up. If so, it will call remainPuffUp() which updates the property of the puffUp and queue a REMAINPUFFUP animation. Otherwise, it will create a puffUp object which stores the current coordinates, movementTimestampa and timeout. A puffUp animation and puffDown animation will be queued.
+When puffUpCommand is execued, it checks for whether the van was already puffed up. If so, it will call remainPuffUp() which updates the property of the puffUp and queue a REMAINPUFFUP animation. Otherwise, it will create a puffUp object which stores the current coordinates, movementTimestamp and timeout. A puffUp animation and puffDown animation will be queued. 
 
 ####How are the cow groups represented in JSON?
     '[{"minCows":1,"maxCows":1,"potentialCoordinates":[{"x":4,"y":5},{"x":3,"y":5}],"type":"WHITE"},{"minCows":1,"maxCows":1,"potentialCoordinates":[{"x":4,"y":3},{"x":3,"y":3}],"type":"BROWN"}]'
