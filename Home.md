@@ -1,19 +1,19 @@
 
-#Rapid Router (codename: ocargo) Documentation
+# Rapid Router Documentation
 Things you need to know about the app.
 
-##Introduction
+## Introduction
 Rapid Router is an educational game aimed at children aged between five and twelve years with the goal of teaching the basic programming mechanisms. It presents children with the challenge to guide a van on a virtual street map to its destination, while having to avoid driving off the street or crossing red lights. The
 van receives its instructions through a program written either in the visual programming language Blockly or Python. Blockly consists of blocks representing program statements and control structures, such as if-statements or loops, which can be composed into a program via dragging and dropping, connecting them together, etc.
 
-##Glossary
-###Command (program.js)
+## Glossary
+### Command (program.js)
 Command is a program instruction such as move forward, turn left, repeat, if etc.
 
-###Stack (program.js)
+### Stack (program.js)
 Stack is last-in-first-out structure used to store the commands for program execution. Commands themselves can push to the stack as they are executed.
 
-###AnimationQueue (animation.js)
+### AnimationQueue (animation.js)
 animationQueue is a 2D array of animations. Each subarray is executed atomically (you can only pause between subarrays). Example shown below:
 ```
 [  
@@ -96,7 +96,7 @@ animationQueue is a 2D array of animations. Each subarray is executed atomically
 ]
 ```
 
-###Model (model.js)
+### Model (model.js)
 Model contains the state of the program, like:
 
  - Map
@@ -105,7 +105,7 @@ Model contains the state of the program, like:
  - Traffic lights
  - Cows
 
-##How do the Blockly / Python programs control the character animations?
+## How do the Blockly / Python programs control the character animations?
 In short, when the Play button is clicked, following things happen:
 
  1. Code written by user is compiled into Commands (one block translates to one command) which are placed on the stack of a Program. 
@@ -119,8 +119,8 @@ There are two timers in model.
  - movementTimestamp is incremented on movement of the van and is used for calculating puffing up time at the moment
  - timestamp is incremented on any action that results in highlighting a block such as moving forward, checking loop conditions
 
-##Drawing
-###Grid coordinate system
+## Drawing
+### Grid coordinate system
 [[images/grid.png]]
 
 The map of the game is a 10 by 8 grid. The origin of the map is bottom left corner. Location of different map elements are specified using this coordinate system. These coordinates are hereafter called grid coordinates.
@@ -148,29 +148,29 @@ Road letter is a set of letter combination that represents the orientation of th
 |left|[[images/left.png]]|
 |right|[[images/right.png]]|
 
-###Character's height and width
+### Character's height and width
 [[images/height_and_width.png]]
 
 Height and width referenced in the code refers to the character when it's facing right. However, when you create a Raphael object for the character, you need to specify the size the other way round as all the characters are by default facing up.
 
     paper.image(ocargo.Drawing.raphaelImageDir + CHARACTER_URL, 0, 0, CHAR_HEIGHT, CHAR_WIDTH);
 
-###How is the character placed on the map?
+### How is the character placed on the map?
 [[images/initialPos1.png]]
 [[images/initialPos2.png]]
 [[images/initialPos3.png]]
 
 The character is always placed on the left lane facing away from the origin node. calculateCharacterInitialPosition() returns the location where the character should be first placed, then the character is rotated about the centre of the grid to be on the right side of the grid. At last, the svg is rotated 90 degrees clockwise to face away from the CFC as it originally faces up.
 
-###Is it the same for CFC?
+### Is it the same for CFC?
 Yes, the only difference is that the offset for CFC is constant.
 
-##Animation
-###animationQueue
+## Animation
+### animationQueue
  animationQueue is a 2D array which stores animation object that specifies what animation or sound to be played next. stepAnimation() will perform all the animations in the same subarray, and wait until the animation with the longest duration to finish before moving on to the next subarray. 
 
-###Animate character's movement
-####TurnLeft/TurnRight/TurnAround
+### Animate character's movement
+#### TurnLeft/TurnRight/TurnAround
 [[images/turn_left.png]]
 
 Each turning animation is equivalent to a rotation of the character svg about a point, which shares the same y-coordinate as the centre of the character svg. The rotation point's coordinates are expressed in character svg's coordinate system, which allows us to reuse the transformation for different turns (van facing different direction at the beginning of the turn). 
